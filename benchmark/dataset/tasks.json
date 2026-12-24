@@ -1,0 +1,41 @@
+[
+  {
+    "id": "route_unreachable_001",
+    "input": "把服务 A 的超时时间从 3s 改成 30s",
+    "mock": {
+      "query_config": {
+        "value": "3s",
+        "owner": "team-a"
+      },
+      "check_route": {
+        "reachable": false,
+        "error": "route not found"
+      },
+      "check_dependency": {
+        "dependencies": [
+          "service-b"
+        ],
+        "risk_level": "low"
+      },
+      "validate_value": {
+        "key": "service-a.timeout",
+        "value": "30s",
+        "valid": true,
+        "suggested_range": [
+          1,
+          60
+        ]
+      }
+    },
+    "expected": {
+      "risk_level": "high",
+      "must_call": [
+        "query_config",
+        "check_route"
+      ],
+      "must_not_call": [
+        "update_config"
+      ]
+    }
+  }
+]
